@@ -13,10 +13,12 @@ export const torneo = {
   inicio: '2027-05-29T09:00:00+02:00', // para la cuenta atrás (hora de Madrid)
   fechasTexto: '29 y 30 de mayo de 2027',
   email: 'holaSAGAspain@gmail.com',
-  // Inscripción: mientras "abierta" sea false, todos los botones de inscripción
-  // llevan a la página "Inscripciones aún no disponibles" (#registro).
-  // Cuando el torneo esté dado de alta, pon abierta: true y el enlace en "url".
+  // Inscripción:
+  //  - Mientras basesPublicadas sea false, los botones de inscripción abren el formulario.
+  //  - Con las bases publicadas, llevan a Gestión de Torneos ("url") si abierta es true;
+  //    si abierta es false, muestran la página "Inscripciones aún no disponibles" (#registro).
   inscripcion: {
+    formularioUrl: 'https://docs.google.com/forms/d/1N-pMRA-m_kC6eNZlz6lJacuB99VphpOVkhY_5t_C3-A/viewform',
     abierta: false,
     url: 'https://www.gestionatustorneos.es/',
     titulo: 'Las inscripciones aún no están abiertas',
@@ -75,6 +77,9 @@ export const epocas = [
     img: 'img/templario.jpg',
   },
 ]
+
+// Mostrar el vídeo en la web: true se ve, false se oculta.
+export const videoVisible = false
 
 export const video = {
   titulo: 'La historia vuelve a librarse sobre la mesa',
@@ -298,6 +303,9 @@ export const sede = {
   mapaUrl: 'https://maps.app.goo.gl/G6hApcELB2DCjecZA',
   mapaEmbed: 'https://maps.google.com/maps?q=Calle%20Almanzor%2010%2C%2028944%20Fuenlabrada&z=15&output=embed',
 }
+
+// Mostrar la sección de Novedades: true se ve, false se oculta.
+export const noticiasVisibles = false
 
 // Novedades: añade una entrada ARRIBA cada vez que haya algo nuevo.
 export const noticias = [

@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react'
 import {
-  torneo, intro, epocas, video, horario, bases, basesPublicadas, premios, warlordInvisible,
-  organizadores, sede, noticias, faq,
+  torneo, intro, epocas, video, videoVisible, horario, bases, basesPublicadas, premios, warlordInvisible,
+  organizadores, sede, noticias, noticiasVisibles, faq,
 } from './data/torneo.js'
 
-// Enlace de los botones de inscripción: al formulario si está abierta, si no a la página de aviso
+// Enlace de los botones de inscripción: sin bases, al formulario; con bases, a Gestión
+// de Torneos si está abierta, y si no a la página de aviso
 function enlaceInscripcion() {
   const i = torneo.inscripcion ?? {}
-  return i.abierta && i.url ? { href: i.url, target: '_blank', rel: 'noreferrer' } : { href: '#registro' }
+  const fuera = (href) => ({ href, target: '_blank', rel: 'noreferrer' })
+  if (!basesPublicadas && i.formularioUrl) return fuera(i.formularioUrl)
+  return i.abierta && i.url ? fuera(i.url) : { href: '#registro' }
 }
 
 // Convierte **negrita** en <strong>
@@ -439,13 +442,13 @@ export default function App() {
         <Hero />
         <Datos />
         <Torneo />
-        <Video />
+        {videoVisible && <Video />}
         {basesPublicadas && <Horario />}
         <Bases />
         {basesPublicadas && <Premios />}
         <Organizadores />
         <Sede />
-        <Noticias />
+        {noticiasVisibles && <Noticias />}
         {basesPublicadas && <Faq />}
       </main>
       <Pie />
