@@ -198,6 +198,16 @@ h1, h2, h3, h4 { font-family: var(--titular); line-height: 1.15; margin: 0 0 .5e
 .seccion--pergamino .btn--fantasma { color: #2a1f16; background: rgba(255,255,255,.3); border-color: var(--sangre); }
 .seccion--pergamino .nota { background: rgba(142,27,20,.08); border-color: var(--sangre); }
 .pliego { border-bottom: 1px solid rgba(60,40,20,.25); }
+.proximamente {
+  text-align: center; max-width: 640px; margin: 0 auto; padding: 36px 28px;
+  border: 2px solid var(--sangre); border-radius: var(--radio);
+  background: rgba(142,27,20,.06); color: #2a1f16;
+}
+.proximamente__titulo {
+  font-family: var(--deco); font-size: clamp(2rem, 5vw, 3rem); color: var(--sangre);
+  line-height: 1.1; margin: 0 0 .4em;
+}
+.proximamente p:last-child { margin: 0; }
 .seccion--pergamino .pliego { border-color: rgba(60,40,20,.3); }
 .pliego summary {
   cursor: pointer; list-style: none; padding: 18px 40px 18px 0; position: relative;
@@ -273,3 +283,7 @@ h1, h2, h3, h4 { font-family: var(--titular); line-height: 1.15; margin: 0 0 .5e
 .registro .lista { margin: 0; }
 .registro__contacto { color: var(--texto-suave); }
 .registro__botones { justify-content: center; }
+#horario .proximamente { color: inherit; background: rgba(142,27,20,.15); }
+#premios .proximamente, #faq .proximamente { color: inherit; background: rgba(142,27,20,.15); }
+#premios .proximamente { margin-bottom: 32px; }
+.proximamente--warlord { color: inherit; background: rgba(142,27,20,.15); margin-top: 32px; }

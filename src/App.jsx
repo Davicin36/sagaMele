@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import {
-  torneo, intro, epocas, video, horario, bases, premios, warlordInvisible,
+  torneo, intro, epocas, video, horario, bases, basesPublicadas, premios, warlordInvisible,
   organizadores, sede, noticias, faq,
 } from './data/torneo.js'
 
 // Enlace de los botones de inscripción: al formulario si está abierta, si no a la página de aviso
 function enlaceInscripcion() {
-  const i = torneo.inscripcion
-  return i.abierta ? { href: i.url, target: '_blank', rel: 'noreferrer' } : { href: '#registro' }
+  const i = torneo.inscripcion ?? {}
+  return i.abierta && i.url ? { href: i.url, target: '_blank', rel: 'noreferrer' } : { href: '#registro' }
 }
 
 // Convierte **negrita** en <strong>
@@ -18,6 +18,8 @@ function Rico({ texto }) {
   )
 }
 
+const ocultasSinBases = ['horario', 'premios', 'faq']
+
 const enlaces = [
   ['torneo', 'El torneo'],
   ['horario', 'Horario'],
@@ -26,7 +28,7 @@ const enlaces = [
   ['organizadores', 'Organización'],
   ['sede', 'Sede'],
   ['faq', 'FAQ'],
-]
+].filter(([id]) => basesPublicadas || !ocultasSinBases.includes(id))
 
 function Nav() {
   const [abierto, setAbierto] = useState(false)
@@ -226,7 +228,12 @@ function Bases() {
     <section id="bases" className="seccion seccion--pergamino">
       <div className="contenedor estrecho">
         <Titulo sobre="Reglamento">Bases del torneo</Titulo>
-        {bases.map((s, i) => (
+        {!basesPublicadas ? (
+          <div className="proximamente">
+            <p className="proximamente__titulo">Próximamente bases</p>
+            <p>Estamos ultimando el reglamento del torneo. Muy pronto podréis consultarlo aquí.</p>
+          </div>
+        ) : bases.map((s, i) => (
           <details key={s.id} id={s.id} className="pliego" open={i === 0}>
             <summary>{s.titulo}</summary>
             <div className="pliego__cuerpo prosa">
@@ -355,10 +362,10 @@ function Pie() {
       <div className="contenedor pie__grid">
         <img src="img/logo-saga-espana.jpg" alt="SAGA España" />
         <div>
-          <p className="pie__titulo">{torneo.nombre} {torneo.subtitulo} {torneo.fechasTexto}</p>
+          <p className="pie__titulo">{torneo.nombre} {torneo.subtitulo} {torneo.edicion}</p>
+          <p>{torneo.fechasTexto} · {sede.nombre}, Fuenlabrada (Madrid)</p>
           <p>Contacto: <a href={`mailto:${torneo.email}`}>{torneo.email}</a></p>
           <p>Torneo gestionado con <a href={torneo.gestionTorneosUrl} target="_blank" rel="noreferrer">Gestión de Torneos</a></p>
-          <p>Síguenos en <a href={torneo.instagramUrl} target="_blank" rel="noreferrer">Instagram</a></p>
         </div>
       </div>
       <p className="pie__legal">SAGA es una marca de Studio Tomahawk. Web no oficial de la comunidad SAGA España.</p>
@@ -367,7 +374,7 @@ function Pie() {
 }
 
 function Registro() {
-  const i = torneo.inscripcion
+  const i = { titulo: 'Las inscripciones aún no están abiertas', parrafos: [], recordatorio: [], ...torneo.inscripcion }
   return (
     <section className="registro">
       <div className="hero__fondo" style={{ backgroundImage: 'url(img/equipo-guerreros.jpg)' }} />
@@ -433,13 +440,13 @@ export default function App() {
         <Datos />
         <Torneo />
         <Video />
-        <Horario />
+        {basesPublicadas && <Horario />}
         <Bases />
-        <Premios />
+        {basesPublicadas && <Premios />}
         <Organizadores />
         <Sede />
         <Noticias />
-        <Faq />
+        {basesPublicadas && <Faq />}
       </main>
       <Pie />
     </>

@@ -13,7 +13,6 @@ export const torneo = {
   inicio: '2027-05-29T09:00:00+02:00', // para la cuenta atrás (hora de Madrid)
   fechasTexto: '29 y 30 de mayo de 2027',
   email: 'holaSAGAspain@gmail.com',
-  instagramUrl: 'https://www.instagram.com/saga_spain/',
   // Inscripción: mientras "abierta" sea false, todos los botones de inscripción
   // llevan a la página "Inscripciones aún no disponibles" (#registro).
   // Cuando el torneo esté dado de alta, pon abierta: true y el enlace en "url".
@@ -116,6 +115,11 @@ export const horario = {
     texto: 'Una partida con las reglas normales de SAGA que se juega a **4 puntos**, y el warlord genera **2 dados SAGA**. Son partidas más rápidas, en las que hay que conseguir igualmente los objetivos del escenario adaptados a esa cantidad de puntos.',
   },
 }
+
+// Mostrar las bases en la web. Con false se ve "Próximamente bases" y se ocultan
+// también el horario, los premios (con el Warlord Invisible) y las preguntas frecuentes.
+// Cámbialo a true y se cargarán las bases de abajo.
+export const basesPublicadas = false
 
 // Bases del torneo: cada bloque es una sección desplegable.
 // Tipos de contenido: { p: 'texto' }, { lista: [...] }, { nota: 'texto' }, { enlaces: [{texto, url}] }
@@ -300,7 +304,7 @@ export const noticias = [
   {
     fecha: '2026-12-01',
     titulo: '¡Se abre la convocatoria!',
-    texto: 'Presentamos la Grand Melee SAGA España 2027. Inscripciones abiertas hasta el 14 de febrero de 2027 o hasta completar los 14 equipos.',
+    texto: 'Presentamos la Grand Melee SAGA España 2027. Las inscripciones abrirán pronto; el plazo será hasta el 14 de febrero de 2027 o hasta completar los 14 equipos.',
   },
 ]
 
