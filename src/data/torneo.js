@@ -279,7 +279,7 @@ export const organizadores = {
       nombre: 'Alfredo "Euromonkey"',
       apodo: 'El duque del amor',
       rol: 'Coorganizador y coordinación editorial',
-      bio: 'Otro "exiliado" por Europa: trabaja en las instituciones de la UE en Bruselas y se encarga de las partes más normativas del reglamento. Creador de iniciativas como Armies on Parade. También competirá.',
+      bio: 'Otro "exiliado" por Europa: trabaja en las instituciones de la UE en Bruselas y se encarga de las partes más normativas del reglamento. Creador de iniciativas como Armies on Parade.',
       img: 'img/caballero.jpg',
     },
     {
