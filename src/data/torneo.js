@@ -284,7 +284,7 @@ export const organizadores = {
     },
     {
       nombre: 'David Álvarez',
-      rol: 'Coorganizador y creador de "Gestión de Torneos"',
+      rol: 'Coorganizador y diseñador web de "Gestión de Torneos"',
       bio: 'Creador de la herramienta imprescindible para organizar, gestionar y crear el ranking de jugadores de SAGA. Veterano de las bandas más difíciles de llevar a la victoria en cada época.',
       img: 'img/templario.jpg',
     },
