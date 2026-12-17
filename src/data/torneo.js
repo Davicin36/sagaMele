@@ -189,6 +189,14 @@ export const organizadores = {
       nombre: 'David "Rocas"',
       rol: 'Desarrollo web',
       bio: 'Diseñó Gestión de Torneos, la plataforma que usamos para registrar las bandas, organizar los cruces y publicar la clasificación. Como jugador veterano, conoce bien el reto de llevar a la victoria a las bandas más difíciles de cada época.',
+      rol: 'Coorganizador y coordinación editorial',
+      bio: 'Otro "exiliado" por Europa: trabaja en las instituciones de la UE en Bruselas y se encarga de las partes más normativas del reglamento. Creador de iniciativas como Armies on Parade.',
+      img: 'img/caballero.jpg',
+    },
+    {
+      nombre: 'David Álvarez',
+      rol: 'Coorganizador y diseñador web de "Gestión de Torneos"',
+      bio: 'Creador de la herramienta imprescindible para organizar, gestionar y crear el ranking de jugadores de SAGA. Veterano de las bandas más difíciles de llevar a la victoria en cada época.',
       img: 'img/templario.jpg',
     },
     {
