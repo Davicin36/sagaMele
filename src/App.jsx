@@ -1,8 +1,11 @@
 import { useEffect, useState } from 'react'
 import {
-  torneo, intro, epocas, video, videoVisible, horario, bases, basesPublicadas, premios, warlordInvisible,
+  torneo, intro, epocas, video, videoVisible, horario, basesPublicadas, descargasBases, premios, warlordInvisible,
   organizadores, sede, noticias, noticiasVisibles, faq,
 } from './data/torneo.js'
+import { basesDoc } from './data/bases.js'
+import { Bloque, Rico } from './components/Bloque.jsx'
+import BasesDoc from './components/BasesDoc.jsx'
 
 // Enlace de los botones de inscripción: sin bases, al formulario; con bases, a Gestión
 // de Torneos si está abierta, y si no a la página de aviso
@@ -11,14 +14,6 @@ function enlaceInscripcion() {
   const fuera = (href) => ({ href, target: '_blank', rel: 'noreferrer' })
   if (!basesPublicadas && i.formularioUrl) return fuera(i.formularioUrl)
   return i.abierta && i.url ? fuera(i.url) : { href: '#registro' }
-}
-
-// Convierte **negrita** en <strong>
-function Rico({ texto }) {
-  const partes = texto.split(/(\*\*[^*]+\*\*)/g)
-  return partes.map((p, i) =>
-    p.startsWith('**') ? <strong key={i}>{p.slice(2, -2)}</strong> : <span key={i}>{p}</span>,
-  )
 }
 
 const ocultasSinBases = ['horario', 'premios', 'faq']
@@ -211,19 +206,19 @@ function Horario() {
   )
 }
 
-function Bloque({ b }) {
-  if (b.p) return <p><Rico texto={b.p} /></p>
-  if (b.lista) return <ul className="lista">{b.lista.map((x, i) => <li key={i}><Rico texto={x} /></li>)}</ul>
-  if (b.nota) return <aside className="nota nota--peq"><p><Rico texto={b.nota} /></p></aside>
-  if (b.enlaces) return (
-    <p className="enlaces">
-      {b.enlaces.map((e) => {
-        const externo = /^https?:/.test(e.url)
-        return <a key={e.url + e.texto} className="btn btn--peq btn--fantasma" href={e.url} {...(externo ? { target: '_blank', rel: 'noreferrer' } : {})}>{e.texto}</a>
-      })}
-    </p>
+// Botones de las bases: leer online y descargar el PDF, uno por idioma
+function Descargas() {
+  if (!descargasBases?.length) return null
+  return (
+    <div className="descargas">
+      {descargasBases.map((d) => (
+        <div key={d.idioma} className="descarga">
+          <p className="descarga__titulo">{d.texto}</p>
+          {d.pdf && <a className="btn btn--peq" href={d.pdf} download><span aria-hidden="true">⬇</span> PDF</a>}
+        </div>
+      ))}
+    </div>
   )
-  return null
 }
 
 function Bases() {
@@ -236,7 +231,9 @@ function Bases() {
             <p className="proximamente__titulo">Próximamente bases</p>
             <p>Estamos ultimando el reglamento del torneo. Muy pronto podréis consultarlo aquí.</p>
           </div>
-        ) : bases.map((s, i) => (
+        ) : <>
+        <Descargas />
+        {basesDoc.es.secciones.filter((s) => !s.soloDocumento).map((s, i) => (
           <details key={s.id} id={s.id} className="pliego" open={i === 0}>
             <summary>{s.titulo}</summary>
             <div className="pliego__cuerpo prosa">
@@ -244,6 +241,7 @@ function Bases() {
             </div>
           </details>
         ))}
+        </>}
       </div>
     </section>
   )
@@ -404,7 +402,12 @@ function Registro() {
 }
 
 function usePagina() {
-  const leer = () => (window.location.hash === '#registro' ? 'registro' : 'inicio')
+  const leer = () => {
+    const h = window.location.hash
+    if (h === '#registro') return 'registro'
+    if (h === '#bases-es' || h === '#bases-en') return h.slice(1)
+    return 'inicio'
+  }
   const [pagina, setPagina] = useState(leer)
   useEffect(() => {
     const f = () => {
@@ -426,6 +429,9 @@ function usePagina() {
 
 export default function App() {
   const pagina = usePagina()
+  if (pagina === 'bases-es' || pagina === 'bases-en') {
+    return <BasesDoc idioma={pagina.slice(-2)} />
+  }
   if (pagina === 'registro') {
     return (
       <>

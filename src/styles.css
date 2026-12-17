@@ -287,3 +287,126 @@ h1, h2, h3, h4 { font-family: var(--titular); line-height: 1.15; margin: 0 0 .5e
 #premios .proximamente, #faq .proximamente { color: inherit; background: rgba(142,27,20,.15); }
 #premios .proximamente { margin-bottom: 32px; }
 .proximamente--warlord { color: inherit; background: rgba(142,27,20,.15); margin-top: 32px; }
+
+/* Botones de las bases (portada) */
+.descargas { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin: 0 0 32px; }
+.descarga { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border: 1px solid rgba(142,27,20,.4); border-radius: var(--radio); background: rgba(255,255,255,.25); }
+.descarga__titulo { font-family: var(--titular); font-weight: 700; font-size: 1.3rem; margin: 0; text-align: left; }
+
+/* Bloques de las bases: subtítulos, tablas y personas */
+.subtitulo { font-size: 1.3rem; color: var(--sangre); margin: 1.2em 0 .4em; }
+.tabla { margin: 0 0 1.2em; }
+.tabla__scroll { overflow-x: auto; }
+.tabla table { width: 100%; border-collapse: collapse; font-size: .95em; }
+.tabla th { font-family: var(--titular); text-align: left; background: var(--sangre); color: var(--hueso); padding: 8px 12px; letter-spacing: .04em; }
+.tabla td { padding: 7px 12px; border-bottom: 1px solid rgba(60,40,20,.25); }
+.tabla tbody tr:nth-child(even) { background: rgba(142,27,20,.06); }
+.tabla figcaption { font-size: .85em; font-style: italic; margin-top: 6px; opacity: .85; }
+.persona { display: grid; grid-template-columns: 110px 1fr; gap: 18px; align-items: start; margin: 0 0 18px; }
+.persona img { width: 110px; aspect-ratio: 1; object-fit: cover; object-position: top; border-radius: 50%; border: 2px solid var(--sangre); }
+.persona h4 { margin: 0; font-size: 1.35rem; }
+.persona__rol { font-family: var(--titular); text-transform: uppercase; letter-spacing: .15em; font-size: .85rem; color: var(--sangre); margin: 0 0 .3em; }
+.persona p:last-child { margin: 0; }
+
+/* Página de bases con formato de documento (#bases-es / #bases-en) y su PDF.
+   Imita el diseño del PDF original: Cinzel + EB Garamond sobre papel crema. */
+.doc {
+  --papel: #f4ecdb; --papel-osc: #ebdfc6; --tinta-doc: #2b2219; --rojo: #8c2a1f; --dorado: #a8822e; --dorado-claro: #c6ab72;
+  background: var(--papel); color: var(--tinta-doc); min-height: 100vh;
+  font-family: 'EB Garamond', Georgia, serif; font-size: 1.15rem; line-height: 1.55;
+}
+.doc h1, .doc h2, .doc h3, .doc h4 { font-family: 'Cinzel', Georgia, serif; letter-spacing: .03em; }
+.doc a:not(.btn) { color: var(--rojo); }
+.doc .btn { font-family: 'Cinzel', serif; }
+.doc .btn--fantasma { color: var(--rojo); background: transparent; border-color: var(--rojo); box-shadow: none; }
+.doc__barra { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 20px; background: #15110d; font-family: 'Cinzel', serif; }
+.doc__barra a:not(.btn) { color: var(--hueso); text-decoration: none; }
+.doc__barra span { display: flex; align-items: center; gap: 16px; }
+
+/* Portada */
+.doc__portada { background: #15110d; color: #efe4cf; padding: 18px; }
+.doc__marco { max-width: 900px; margin: 0 auto; border: 1px solid rgba(198,171,114,.45); text-align: center; padding: 0 0 40px; }
+.doc__sobre { font-family: 'Cinzel', serif; text-transform: uppercase; letter-spacing: .3em; font-size: .8rem; color: var(--dorado-claro); margin: 14px 0; }
+.doc__portada img { width: 100%; max-height: 520px; object-fit: cover; object-position: top; margin-bottom: 40px; }
+.doc__portada h1 { font-family: 'Cinzel Decorative', 'Cinzel', serif; font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.05; margin: 0 auto .2em; max-width: 12ch; color: #f3e8d2; }
+.doc__edicion { font-family: 'Cinzel', serif; font-weight: 700; font-size: 2.2rem; letter-spacing: .3em; color: var(--dorado-claro); margin: 0; }
+.doc__orla { display: flex; align-items: center; justify-content: center; gap: 14px; color: var(--dorado); margin: 18px 0; font-size: .9rem; }
+.doc__orla::before, .doc__orla::after { content: ''; width: 130px; height: 1px; background: linear-gradient(90deg, transparent, var(--dorado)); }
+.doc__orla::after { transform: scaleX(-1); }
+.doc__datos { display: flex; justify-content: center; align-items: center; gap: 0; margin: 10px auto 24px; }
+.doc__datos p { margin: 0; padding: 0 32px; font-family: 'Cinzel', serif; font-weight: 700; font-size: 1.15rem; text-transform: uppercase; max-width: 22em; }
+.doc__datos p + p { border-left: 1px solid rgba(198,171,114,.5); }
+.doc__contacto { font-size: .95rem; color: #cbbfa6; margin: 0; }
+
+/* Cuerpo */
+.doc__cuerpo { width: min(860px, 100% - 32px); margin: 0 auto; padding: 48px 0 60px; }
+.doc__cita { margin: 0 0 8px; font-style: italic; font-size: 1.2em; color: var(--tinta-doc); }
+.doc__cita p { margin: 0 0 .5em; }
+.doc__cita p:first-child::first-letter { font-family: 'Cinzel Decorative', serif; font-style: normal; font-size: 3em; float: left; line-height: .8; margin: .05em .08em 0 0; color: var(--rojo); }
+.doc__apertura h2 { text-align: center; color: var(--rojo); font-size: 1.8rem; margin: 0 0 .8em; }
+.doc__apertura > p { text-align: center; font-style: italic; }
+.doc__apertura > p strong { font-family: 'Cinzel', serif; font-style: normal; color: var(--rojo); }
+.doc__indice { margin: 32px 0 0; padding: 18px 24px; background: var(--papel-osc); border-left: 3px solid var(--dorado); }
+.doc__indice h3 { font-size: 1rem; text-transform: uppercase; letter-spacing: .2em; color: var(--rojo); }
+.doc__indice ol { columns: 2; margin: 0; padding-left: 1.4em; }
+.doc__seccion { padding-top: 48px; }
+.doc__seccion > h2 { font-size: 1.9rem; color: var(--rojo); padding-bottom: 10px; margin: 0 0 .8em; font-variant: small-caps; text-transform: none;
+  background: linear-gradient(90deg, var(--dorado), rgba(168,130,46,.15)) bottom / 100% 2px no-repeat; }
+.doc .subtitulo { font-family: 'Cinzel', serif; font-size: 1.05rem; font-weight: 700; color: var(--tinta-doc); margin: 1.4em 0 .4em; font-variant: small-caps; letter-spacing: .06em; }
+.doc .subtitulo::before { content: '◆'; color: var(--rojo); margin-right: .5em; font-size: .8em; }
+.doc .lista li::marker { content: '◆  '; color: var(--rojo); font-size: .8em; }
+.doc .nota { background: var(--papel-osc); border-left: 3px solid var(--dorado); max-width: none; margin: 0 0 1em; }
+.doc .tabla th { background: var(--tinta-doc); color: var(--dorado-claro); font-family: 'Cinzel', serif; font-variant: small-caps; font-size: .9em; }
+.doc .tabla td { border-bottom: 1px solid rgba(43,34,25,.15); }
+.doc .tabla td:first-child { font-weight: 600; }
+.doc .tabla tbody tr:nth-child(even) { background: var(--papel-osc); }
+.doc .persona img { border-radius: 2px; border: 1px solid var(--dorado); }
+.doc .persona h4 { font-size: 1.1rem; }
+.doc .persona__rol { font-family: 'Cinzel', serif; color: var(--rojo); }
+
+/* Bloques especiales: insignias, medallas, recuadro oscuro y cierre (portada y documento) */
+.insignia { display: inline-block; padding: .1em .7em; border-radius: 3px; font-family: 'Cinzel', var(--titular), serif; font-size: .85em; font-weight: 700; color: #f4ecdb; background: #a8822e; white-space: nowrap; }
+.insignia--1 { background: #4a5d6e; }
+.insignia--2 { background: #8c2a1f; }
+.medallas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 0 1.2em; }
+.medalla { text-align: center; padding: 16px 8px; background: rgba(142,27,20,.06); border: 1px solid rgba(168,130,46,.4); }
+.doc .medalla { background: var(--papel-osc); }
+.medalla__disco { display: flex; align-items: center; justify-content: center; width: 64px; height: 64px; margin: 0 auto 8px; border-radius: 50%; font-family: 'Cinzel', serif; font-size: .75rem; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4);
+  background: radial-gradient(circle at 35% 30%, #f3dc8a, #b8892c 70%); box-shadow: inset 0 0 0 3px rgba(255,255,255,.35); }
+.medalla__disco--1 { background: radial-gradient(circle at 35% 30%, #f2f2f2, #9a9a9a 70%); }
+.medalla__disco--2 { background: radial-gradient(circle at 35% 30%, #eab48a, #a0582c 70%); }
+.medalla b { font-family: 'Cinzel', serif; }
+.caja { display: grid; grid-template-columns: 200px 1fr; gap: 22px; align-items: start; padding: 20px; margin: 0 0 1.2em; background: #1c1712; color: #efe4cf; border: 1px solid #a8822e; }
+.caja img { width: 100%; object-fit: cover; border: 1px solid #a8822e; }
+.caja h4 { font-family: 'Cinzel', serif; color: #c6ab72; font-size: 1.1rem; margin: 0 0 .6em; }
+.caja p { font-size: .95em; }
+.caja .btn--fantasma { color: #efe4cf !important; border-color: #c6ab72 !important; }
+.cierre { text-align: center; margin: 2em 0 0; padding-top: 1em; border-top: 1px solid rgba(168,130,46,.5); }
+.cierre__titulo { font-family: 'Cinzel', var(--titular), serif; font-weight: 700; font-size: 1.6rem; color: #8c2a1f; margin: 0 0 .2em; }
+.cierre p:last-child { font-style: italic; margin: 0; }
+@media (max-width: 600px) { .doc__indice ol { columns: 1; } .persona { grid-template-columns: 70px 1fr; } .persona img { width: 70px; } .caja { grid-template-columns: 1fr; } .doc__datos { flex-direction: column; gap: 8px; } .doc__datos p + p { border: 0; } }
+
+@page { size: A4; margin: 18mm 17mm 20mm; background: #f4ecdb; }
+@page :first { margin: 0; }
+@media print {
+  html, body { background: #f4ecdb; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .doc { font-size: 10.5pt; line-height: 1.5; min-height: 0; }
+  .doc__barra, .doc__pie, .doc__indice { display: none; }
+  .doc__portada { height: 297mm; padding: 7mm; break-after: page; overflow: hidden; }
+  .doc__marco { height: 100%; max-width: none; display: flex; flex-direction: column; align-items: center; padding-bottom: 16mm; }
+  .doc__portada img { height: 128mm; max-height: none; margin-bottom: auto; }
+  .doc__portada h1 { font-size: 34pt; margin-top: 16mm; }
+  .doc__edicion { font-size: 22pt; }
+  .doc__datos p { font-size: 11pt; white-space: nowrap; max-width: none; }
+  .doc__contacto { font-size: 9pt; }
+  .doc__cuerpo { width: auto; padding: 0; }
+  .doc__apertura { break-after: page; padding-top: 8mm; }
+  .doc__seccion { padding-top: 0; break-before: page; }
+  .doc__seccion--sigue { break-before: auto; padding-top: 16pt; }
+  .doc__seccion > h2 { font-size: 19pt; }
+  .doc h2, .doc .subtitulo { break-after: avoid; }
+  .tabla, .nota, .persona, .lista li, .medallas, .caja, .cierre { break-inside: avoid; }
+  .doc .btn { box-shadow: none; padding: .3em .8em; font-size: 8pt; }
+  .caja { grid-template-columns: 45mm 1fr; }
+}

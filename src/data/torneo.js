@@ -1,8 +1,9 @@
 // ============================================================================
 //  CONTENIDO DE LA WEB — edita aquí y la web se actualiza sola.
 //  - Textos, listas, horarios, premios, organizadores… todo sale de este archivo.
-//  - Las imágenes viven en /public/img y el vídeo en /public/video.
+//  - Las imágenes viven en /public/img, el vídeo en /public/video y los PDF en /public/bases.
 //  - En los textos puedes usar **negrita**.
+//  - Contenido adaptado a las bases definitivas (PDF "Bases GMS 2027").
 // ============================================================================
 
 export const torneo = {
@@ -18,7 +19,7 @@ export const torneo = {
   //  - Con las bases publicadas, llevan a Gestión de Torneos ("url") si abierta es true;
   //    si abierta es false, muestran la página "Inscripciones aún no disponibles" (#registro).
   inscripcion: {
-    formularioUrl: 'https://docs.google.com/forms/d/1N-pMRA-m_kC6eNZlz6lJacuB99VphpOVkhY_5t_C3-A/viewform',
+    formularioUrl: 'https://forms.gle/mXBthENtckEwxxRm6', // enlace del formulario que figura en las bases
     abierta: false,
     url: 'https://www.gestionatustorneos.es/',
     titulo: 'Las inscripciones aún no están abiertas',
@@ -29,8 +30,8 @@ export const torneo = {
     recordatorio: [
       'Máximo **14 equipos** de 3 jugadores.',
       'Inscripción: **100 € por equipo** (incluye la comida del sábado).',
-      'Plazas por **estricto orden de llegada**.',
-      'Plazo hasta el **14 de febrero de 2027** o hasta completar el aforo.',
+      'Solicitudes confirmadas **por orden de llegada**; después, lista de espera.',
+      'Plazo hasta el **viernes 22 de enero de 2027** o hasta completar el aforo.',
     ],
   },
   gestionTorneosUrl: 'https://www.gestionatustorneos.es/',
@@ -44,12 +45,19 @@ export const torneo = {
   ],
 }
 
+// Botones de las bases en la sección Bases de la portada: ver online y descargar el PDF.
+// Los PDF se generan desde la página de bases con "pnpm pdf" (ver scripts/generar-pdf.mjs).
+export const descargasBases = [
+  { idioma: 'es', texto: 'Bases en castellano', pdf: 'bases/Bases_GMS_2027_ES.pdf' },
+  { idioma: 'en', texto: 'Rules pack in English', pdf: 'bases/Bases_GMS_2027_EN.pdf' },
+]
+
 export const intro = {
   cita: 'Si alguna vez cuentan mi historia, que digan que caminé con gigantes. Los hombres se levantan y caen como el trigo de invierno, pero estos nombres nunca morirán.',
   titulo: '¡Forja tu destino en el gran torneo anual por equipos de SAGA España!',
   parrafos: [
     'Las eras de la historia vuelven a rugir sobre el campo de batalla. **Tres guerreros, tres épocas, un solo equipo.**',
-    'Reúne una escuadra de tres jugadores, elige quién empuñará la espada de cada época y enfréntate a otros clanes en una lucha por el honor, la fortuna y la gloria eterna. Solo los valientes se alzarán con la victoria.',
+    'Reúne una escuadra de tres jugadores y enfréntate a otros clanes por el honor, la fortuna y la gloria eterna.',
   ],
   llamada: '¿Estás listo para escribir tu nombre en la historia?',
 }
@@ -65,14 +73,14 @@ export const epocas = [
   {
     nombre: 'Edad Oscura',
     arma: 'Blande el seax y el hacha',
-    texto: 'Defiende tus tierras en tiempos de Invasiones o desata la furia de los Vikingos.',
+    texto: 'Defiende tus tierras en tiempos de invasiones o desata la furia de Odín.',
     libros: ['Edad de las Invasiones', 'Edad de los Vikingos'],
     img: 'img/vikingo.jpg',
   },
   {
     nombre: 'Edad Media',
     arma: 'Blande la espada',
-    texto: 'Marcha bajo la cruz o la media luna en las Cruzadas, ¡o cabalga con la noble Caballería!',
+    texto: 'Marcha bajo la cruz o la media luna en las Cruzadas, o cabalga con la noble caballería.',
     libros: ['Edad de las Cruzadas', 'Edad de la Caballería'],
     img: 'img/templario.jpg',
   },
@@ -88,170 +96,65 @@ export const video = {
 }
 
 export const horario = {
-  aviso: 'Se ruega a los asistentes ser puntuales para facilitar la agilidad del torneo.',
+  aviso: 'Os pedimos puntualidad para que todas las rondas comiencen a la hora prevista.',
   dias: [
     {
       dia: 'Sábado 29 de mayo',
-      horas: '9:00 – 20:00',
+      horas: '9:00 – 19:00',
       eventos: [
-        { franja: 'Mañana', texto: '1ª partida · Blitz 1 (4 puntos)', detalle: '0:45 – 1:30' },
-        { texto: '2ª partida · 6 puntos 1', detalle: '1:45 – 2:30' },
-        { texto: 'Preparación de pintura' },
-        { texto: 'Comida (menú prepedido)' },
-        { franja: 'Tarde', texto: 'Votación de pintura' },
-        { texto: '3ª partida · Blitz 2 (4 puntos)', detalle: '0:45 – 1:30' },
-        { texto: '4ª partida · 6 puntos 2', detalle: '1:45 – 2:30' },
-        { texto: 'Warlord Invisible y premio al mejor warlord invisible' },
+        { franja: 'Mañana', texto: 'Registro y bienvenida', detalle: '09:00 – 09:30' },
+        { texto: 'Ronda 1 · Blitz (4 puntos)', detalle: '09:45 – 11:15 · 1 h 30 min' },
+        { texto: 'Ronda 2 · 6 puntos', detalle: '11:30 – 14:00 · 2 h 30 min' },
+        { texto: 'Comida · bocadillos por encargo', detalle: '14:00 – 15:00' },
+        { franja: 'Tarde', texto: 'Ronda 3 · Blitz (4 puntos)', detalle: '15:00 – 16:30 · 1 h 30 min' },
+        { texto: 'Ronda 4 · 6 puntos', detalle: '16:30 – 19:00 · 2 h 30 min' },
+        { texto: 'Warlord Invisible y entrega de su premio', detalle: 'Al terminar la ronda 4' },
         { texto: 'Cena de confraternización (opcional)' },
       ],
     },
     {
       dia: 'Domingo 30 de mayo',
-      horas: '9:00 – 14:00',
+      horas: '9:00 – 15:00',
       eventos: [
-        { texto: '5ª partida · Blitz 3 (4 puntos)', detalle: '0:45 – 1:30' },
-        { texto: '6ª partida · 6 puntos 3', detalle: '1:45 – 2:30' },
-        { texto: 'Entrega de premios' },
+        { texto: 'Llegada de los jugadores', detalle: '09:00' },
+        { texto: 'Ronda 5 · Blitz (4 puntos)', detalle: '09:15 – 10:45 · 1 h 30 min' },
+        { texto: 'Preparación de las bandas', detalle: '10:45 – 11:00' },
+        { texto: '"Armies on Parade": exposición de bandas y votación de pintura', detalle: '11:00 – 11:30' },
+        { texto: 'Ronda 6 · 6 puntos', detalle: '11:30 – 14:00 · 2 h 30 min' },
+        { texto: 'Entrega de premios', detalle: '14:15 – 15:00' },
       ],
     },
   ],
   nota: {
-    titulo: '¿Qué es una partida Blitz?',
-    texto: 'Una partida con las reglas normales de SAGA que se juega a **4 puntos**, y el warlord genera **2 dados SAGA**. Son partidas más rápidas, en las que hay que conseguir igualmente los objetivos del escenario adaptados a esa cantidad de puntos.',
+    titulo: '¿Qué es SAGA Blitz?',
+    texto: 'Se aplican las reglas habituales de SAGA con bandas de **4 puntos**. El warlord genera **2 dados SAGA** y los objetivos de los escenarios se adaptan a esta modalidad.',
   },
 }
 
 // Mostrar las bases en la web. Con false se ve "Próximamente bases" y se ocultan
 // también el horario, los premios (con el Warlord Invisible) y las preguntas frecuentes.
-// Cámbialo a true y se cargarán las bases de abajo.
-export const basesPublicadas = false
+export const basesPublicadas = true
 
-// Bases del torneo: cada bloque es una sección desplegable.
-// Tipos de contenido: { p: 'texto' }, { lista: [...] }, { nota: 'texto' }, { enlaces: [{texto, url}] }
-export const bases = [
-  {
-    id: 'formato',
-    titulo: 'Formato del torneo',
-    contenido: [
-      { p: 'Equipos de **3 jugadores**. Cada integrante juega todas sus partidas con la misma banda y **solo contra jugadores de su misma época**: es como jugar tres torneos individuales cuyos puntos se suman para formar la puntuación del equipo.' },
-      { lista: [
-        '**Antigüedad:** Edad de Alejandro, Edad de Aníbal y Edad de los Césares.',
-        '**Edad Oscura:** Edad de las Invasiones y Edad de los Vikingos.',
-        '**Edad Media:** Edad de las Cruzadas y Edad de la Caballería.',
-      ] },
-      { p: 'Primera ronda con cruces aleatorios, evitando en lo posible enfrentar equipos del mismo club o ciudad (la organización puede hacer pequeños ajustes para lograrlo). Después, **sistema suizo por equipos**: la suma de puntos de los tres jugadores decide cruces, clasificación y premios principales. Los puntos individuales se usan para el resto de premios.' },
-      { p: 'Plataforma de gestión del torneo:' },
-      { enlaces: [{ texto: 'Gestión de Torneos', url: '#registro' }] },
-    ],
-  },
-  {
-    id: 'inscripcion',
-    titulo: 'Plazas e inscripción',
-    contenido: [
-      { lista: [
-        'Máximo **14 equipos** de 3 jugadores (42 jugadores).',
-        'Equipos de 3 jugadores obligatoriamente. Si no tienes equipo completo, contacta con la organización y trataremos de ubicarte con otros jugadores sueltos.',
-        'Confirmación de registro por **estricto orden de llegada**; tras ella se realiza el pago.',
-        'Coste: **100 € por equipo** (incluye la comida del sábado). Pago por Bizum; los datos se envían con la confirmación.',
-        'Plazo de inscripción y pago: hasta el **14 de febrero de 2027**, o antes si se cubren los 14 equipos.',
-        'Si se completa el aforo, los participantes adicionales pasan a lista de espera.',
-      ] },
-      { enlaces: [
-        { texto: 'Inscripción', url: '#registro' },
-        { texto: 'holaSAGAspain@gmail.com', url: 'mailto:holaSAGAspain@gmail.com' },
-      ] },
-    ],
-  },
-  {
-    id: 'bandas',
-    titulo: 'Composición de bandas',
-    contenido: [
-      { p: 'Son válidas todas las bandas de todas las edades, aplicando las FAQs más actualizadas disponibles en la fecha del torneo.' },
-      { p: '**Se permite:**' },
-      { lista: [
-        'El uso de "Viejos amigos, nuevos enemigos".',
-        'Estandartes en Edad de las Invasiones, Edad de los Vikingos y Edad de las Cruzadas.',
-        'La banda de Skraelings en Edad de los Vikingos (disponible en la web de Studio Tomahawk).',
-        'La tabla de mercenarios histórica de la Edad de los Vikingos.',
-      ] },
-      { p: '**No se permite:**' },
-      { lista: ['Unidades legendarias o leyendas de la caballería.', 'Estratagemas.'] },
-      { p: 'Las bandas se componen de **7 puntos enteros** (excluyendo unidades de medio punto como cañón o manubalista), con un máximo opcional de 1 punto de mercenarios de su época, indicando qué unidad mercenaria se usará durante todo el torneo. Las partidas normales se juegan a **6 puntos** y las Blitz a **4 puntos**, elegidos de esos 7; antes del despliegue se decide si se usan los mercenarios.' },
-      { p: 'Cada participante indicará su subfacción (p. ej. Godos – Ostrogodos) y la distribución de sus 7 puntos. La semana antes del torneo la organización contactará con los capitanes para confirmar época, banda y subfacción.' },
-      { nota: '**Ejemplo.** Banda: 2 pts de guardias, 4 de guerreros, 1 de levas y 1 de desertores romanos [mercenarios]. Partida normal: warlord, 2 guardias, 3 guerreros y 1 mercenarios (6 pts). Partida Blitz: warlord, 1 guardias, 2 guerreros y 1 levas (4 pts).' },
-      { p: '**FAQ de reclutamiento:** el cañón no cuenta como unidad mercenaria al reclutar (pág. 79 del Libro de Caballería). Según "Personalizando tu banda" (pág. 47 del Reglamento SAGA 2022), la lista podrá variar 0,5 puntos durante el despliegue de cada partida.' },
-    ],
-  },
-  {
-    id: 'reglas',
-    titulo: 'Reglas vigentes',
-    contenido: [
-      { p: 'Reglamento de SAGA con las FAQs oficiales de Studio Tomahawk más actualizadas hasta el **23 de mayo de 2027**. En caso de disparidad entre versiones, prevalece la versión en castellano.' },
-      { enlaces: [
-        { texto: 'FAQs en castellano (Jugando SAGA)', url: 'https://jugandosaga.blogspot.com/' },
-        { texto: 'Studio Tomahawk (inglés)', url: 'https://www.studio-tomahawk.com/en/saga/' },
-      ] },
-    ],
-  },
-  {
-    id: 'materiales',
-    titulo: 'Materiales necesarios',
-    contenido: [
-      { lista: [
-        'Todas las miniaturas **pintadas** (mínimo tres colores y baseado) y representando su equipación en lo posible.',
-        'Battleboard correspondiente.',
-        'Dados SAGA y dados de 6 caras.',
-        'Marcadores de fatiga.',
-        'Reglas SAGA o cinta métrica (en centímetros).',
-        '(Opcional) Un señor de la guerra pintado adicional para el Warlord Invisible.',
-      ] },
-    ],
-  },
-  {
-    id: 'puntuacion',
-    titulo: 'Puntuación y escenarios',
-    contenido: [
-      { lista: [
-        'Victoria: **3** puntos de victoria.',
-        'Empate: **1** punto de victoria.',
-        'Derrota: **0** puntos de victoria.',
-        'Matar al warlord: **+1** punto de victoria.',
-      ] },
-      { p: 'Es empate si no se gana por 3 o más puntos de escenario. Los puntos de masacre se calculan siempre, sea cual sea el escenario, para los premios finales.' },
-      { p: '**Desempates, por orden:** puntos de victoria, puntos de torneo, puntos de masacre y señores de la guerra eliminados.' },
-      { p: '**Escenarios:** 3 escenarios tipo Blitz a 4 puntos y 3 escenarios del libro de batallas a 6 puntos. Escenografía según la misión, con un máximo de 6 elementos por mesa.' },
-    ],
-  },
-  {
-    id: 'arbitraje',
-    titulo: 'Árbitros y resolución de dudas',
-    contenido: [
-      { p: 'El **Jefe de Árbitros** será Ángel "Gakis", miembro de la organización. Las discrepancias que los jugadores no resuelvan de común acuerdo se elevarán a él, y su decisión será final durante el torneo.' },
-      { p: 'Todos somos humanos y nadie posee "La Verdad" absoluta: si no estás de acuerdo, se debate después del torneo, preferiblemente con una cerveza en la mano. Voluntarios podrán actuar como árbitros de apoyo en mesas cercanas durante una ronda.' },
-      { p: 'Cualquier situación no contemplada será resuelta por la organización; la autoridad última recae en el Jefe de Organización del Torneo.' },
-      { nota: '**Y no olvidéis lo más importante: hemos venido a divertirnos y a pasar un buen rato.**' },
-    ],
-  },
-]
+// Las bases (texto completo en castellano e inglés) están en src/data/bases.js.
 
 export const premios = {
-  intro: 'Todo lo recaudado se repartirá en premios.',
+  intro: 'La organización destinará toda la recaudación a premios.',
   categorias: [
-    { icono: '🥇', titulo: 'Campeones', texto: 'Equipo ganador (oro).' },
+    { icono: '🥇', titulo: 'Campeones', texto: 'Primer equipo de la clasificación general (oro).' },
     { icono: '🥈', titulo: 'Subcampeones', texto: 'Segundo equipo (plata).' },
     { icono: '🥉', titulo: 'Terceros', texto: 'Tercer equipo (bronce).' },
-    { icono: '🥄', titulo: 'Cuchara de palo', texto: 'Para el equipo en última posición.' },
-    { icono: '🎨', titulo: 'Mejor pintado', texto: 'Oro, plata y bronce por votación de todos los jugadores (3, 2 y 1 puntos a tres ejércitos distintos), sin distinguir época.' },
-    { icono: '💀', titulo: 'Mata Warlords', texto: '1º y 2º jugador de cada época con más warlords eliminados. Desempata la masacre.' },
-    { icono: '🩸', titulo: 'Sanguinario', texto: 'Jugador de cada época con más puntos de masacre. Desempatan los warlords eliminados.' },
+    { icono: '🥄', titulo: 'Cuchara de Palo', texto: 'Para el último equipo clasificado.' },
+    { icono: '🎨', titulo: 'Armies on Parade', texto: 'Tres premios de pintura (oro, plata y bronce) para todas las épocas juntas. El domingo de 11:00 a 11:30, entre las rondas 5 y 6, cada jugador vota a tres bandas distintas: oro (3 puntos), plata (2) y bronce (1). Se valora la banda completa; podéis traer diorama, bandeja o decoración propia. Los empates los resuelve la organización.' },
+    { icono: '💀', titulo: 'Mata Warlords', texto: 'En cada época, el jugador con más warlords eliminados (no cuentan otros héroes). Desempatan los puntos de masacre.' },
+    { icono: '🩸', titulo: 'Sanguinario', texto: 'En cada época, el jugador con más puntos de masacre. Desempatan los warlords eliminados.' },
   ],
 }
 
 export const warlordInvisible = {
-  titulo: 'Warlord Invisible',
+  titulo: 'El Warlord Invisible',
   texto: [
-    'Actividad voluntaria y paralela al torneo: un intercambio de miniaturas entre jugadores. Trae un **Señor de la Guerra** para SAGA completamente pintado y jugable (a pie o a caballo, de la época que prefieras).',
-    'Al participar entregas en propiedad tu miniatura; la organización te emparejará con otro jugador y recibirás la suya. Nada de miniaturas no jugables o de fantasía (sí, nada de "Papa Pitufo sobre escudo galo").',
+    'Participación voluntaria. Trae un **señor de la guerra de SAGA** de cualquier época, a pie o a caballo, pintado por completo y apto para jugar. No se admiten miniaturas de fantasía ni piezas que no puedan usarse en partida.',
+    'La organización te emparejará con otro participante. **El intercambio es definitivo:** cada uno se quedará con la miniatura del otro. Se celebra el sábado al terminar la cuarta ronda.',
   ],
   email: 'holaSAGAspain@gmail.com',
 }
@@ -265,33 +168,33 @@ export const organizadores = {
   miembros: [
     {
       nombre: 'Aitor "Syberia"',
-      rol: 'Organizador principal y reclutador de la banda',
-      bio: 'Jugador veterano de SAGA y uno de los pilares de la comunidad española, conocido por sus consejos sobre composición de bandas. También jugará: «¡Para eso me lancé a organizarla: para poder jugarla y ganarla!»',
+      rol: 'Organización principal',
+      bio: 'Jugador veterano y uno de los pilares de la comunidad española de SAGA, siempre dispuesto a debatir facciones y aconsejar sobre bandas. Ha reunido al equipo organizador y también competirá: «¡Para eso me lancé a organizarla, para poder jugarla y ganarla!»',
       img: 'img/vikingo.jpg',
     },
     {
       nombre: 'Miguel "Macklaw"',
-      rol: 'Coorganizador y project manager',
-      bio: 'Desde Eindhoven (Países Bajos) coordina la logística y mantiene la comunicación fluida de un equipo repartido en tres países. También participará como jugador.',
+      rol: 'Coordinación del proyecto',
+      bio: 'Desde Eindhoven, en los Países Bajos, coordina la logística y mantiene en contacto a un equipo repartido entre tres países. También participará como jugador en el torneo.',
       img: 'img/romano.jpg',
     },
     {
-      nombre: 'Alfredo "Euromonkey"',
+      nombre: 'Alfredo Carda "Euromonkey"',
       apodo: 'El duque del amor',
-      rol: 'Coorganizador y coordinación editorial',
-      bio: 'Otro "exiliado" por Europa: trabaja en las instituciones de la UE en Bruselas y se encarga de las partes más normativas del reglamento. Creador de iniciativas como Armies on Parade. También competirá.',
+      rol: 'Coordinación editorial',
+      bio: 'Trabaja en las instituciones de la Unión Europea en Bruselas. Se ocupa de la redacción de las bases y de las cuestiones normativas. También ha impulsado iniciativas como Armies on Parade.',
       img: 'img/caballero.jpg',
     },
     {
-      nombre: 'David Álvarez',
-      rol: 'Coorganizador y creador de "Gestión de Torneos"',
-      bio: 'Creador de la herramienta imprescindible para organizar, gestionar y crear el ranking de jugadores de SAGA. Veterano de las bandas más difíciles de llevar a la victoria en cada época.',
+      nombre: 'David "Rocas"',
+      rol: 'Desarrollo web',
+      bio: 'Diseñó Gestión de Torneos, la plataforma que usamos para registrar las bandas, organizar los cruces y publicar la clasificación. Como jugador veterano, conoce bien el reto de llevar a la victoria a las bandas más difíciles de cada época.',
       img: 'img/templario.jpg',
     },
     {
       nombre: 'Ángel "Gakis"',
-      rol: 'Jefe de Árbitros',
-      bio: 'Figura clave de la comunidad hispana de SAGA. Durante años organizó en el Club 7º Grado las ligas más grandes del mundo por número de jugadores y torneos narrativos (¡incluso con trirremes romanos!). Esta vez no juega: neutral, imparcial e hiperresponsable.',
+      rol: 'Jefe de árbitros',
+      bio: 'Ha organizado ligas de SAGA en el Club 7.º Grado de Madrid y torneos narrativos en Freak Wars y 7G, ¡incluso con trirremes romanos! En esta edición deja los dados a un lado para dedicarse al arbitraje.',
       img: 'img/hoplita.jpg',
     },
   ],
@@ -305,21 +208,27 @@ export const sede = {
 }
 
 // Mostrar la sección de Novedades: true se ve, false se oculta.
-export const noticiasVisibles = false
+export const noticiasVisibles = true
 
 // Novedades: añade una entrada ARRIBA cada vez que haya algo nuevo.
 export const noticias = [
   {
+    fecha: '2026-12-17',
+    titulo: '¡Bases definitivas publicadas!',
+    texto: 'Ya están disponibles las bases definitivas de la Grand Mêlée 2027: formato, composición de bandas, horarios, puntuación y premios. Puedes consultarlas en la sección **Bases** y descargarlas en PDF.',
+  },
+  {
     fecha: '2026-12-01',
     titulo: '¡Se abre la convocatoria!',
-    texto: 'Presentamos la Grand Melee SAGA España 2027. Las inscripciones abrirán pronto; el plazo será hasta el 14 de febrero de 2027 o hasta completar los 14 equipos.',
+    texto: 'Presentamos la Grand Melee SAGA España 2027. Las inscripciones abrirán pronto; el plazo será hasta el viernes 22 de enero de 2027 o hasta completar los 14 equipos.',
   },
 ]
 
 export const faq = [
-  { p: '¿Puedo apuntarme sin equipo completo?', r: 'Sí: escríbenos y trataremos de ubicarte con otros jugadores sueltos o equipos incompletos.' },
-  { p: '¿Qué incluye la inscripción?', r: '100 € por equipo, incluida la comida del sábado. Todo lo recaudado se reparte en premios.' },
-  { p: '¿Contra quién juego?', r: 'Solo contra jugadores de tu misma época (Antigüedad, Edad Oscura o Edad Media), pero tus puntos suman para tu equipo.' },
-  { p: '¿Tienen que estar pintadas las miniaturas?', r: 'Sí: mínimo tres colores y baseado, representando su equipación en lo posible.' },
-  { p: '¿Cuándo tengo que confirmar mi banda?', r: 'La semana antes del torneo la organización contactará con los capitanes para confirmar época, banda y subfacción.' },
+  { p: '¿Puedo apuntarme sin equipo completo?', r: 'Sí: escribe a la organización y tratará de ponerte en contacto con otros jugadores.' },
+  { p: '¿Qué incluye la inscripción?', r: '100 € por equipo, incluida la comida del sábado. Toda la recaudación se destina a premios.' },
+  { p: '¿Contra quién juego?', r: 'Solo contra rivales de tu misma época (Antigüedad, Edad Oscura o Edad Media). Cada equipo debe tener un jugador de cada época y sus resultados suman para el equipo.' },
+  { p: '¿Es obligatorio el punto de mercenarios?', r: 'Sí en la lista: 6 puntos de banda + 1 de mercenarios de tu época. Pero usarlo en cada partida es opcional; si lo usas, sustituye a 1 punto de la banda.' },
+  { p: '¿Tienen que estar pintadas las miniaturas?', r: 'Sí: al menos tres colores y peanas terminadas, representando en lo posible la facción y el equipo que llevan.' },
+  { p: '¿Cuándo tengo que confirmar mi banda?', r: 'La semana anterior al torneo la organización pedirá a los capitanes que confirmen la época, la banda y la subfacción de cada jugador.' },
 ]
