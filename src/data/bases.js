@@ -297,18 +297,6 @@ export const basesDoc = {
           { cierre: { titulo: '¡Hemos venido a pasarlo bien!', texto: 'Os pedimos deportividad, compañerismo y buen humor en todas las mesas.' } },
         ],
       },
-      {
-        id: 'equipo',
-        titulo: 'Equipo organizador',
-        soloDocumento: true,
-        contenido: [
-          { persona: { nombre: 'Aitor «Syberia»', rol: 'Organización principal', img: 'img/vikingo.jpg', bio: 'Jugador veterano y uno de los pilares de la comunidad española de SAGA, siempre dispuesto a debatir facciones y aconsejar sobre bandas. Ha reunido al equipo organizador y también competirá. Como él mismo dice, «¡Para eso me lancé a organizarla, para poder jugarla y ganarla!»' } },
-          { persona: { nombre: 'Miguel «Macklaw»', rol: 'Coordinación del proyecto', img: 'img/romano.jpg', bio: 'Desde Eindhoven, en los Países Bajos, coordina la logística y mantiene en contacto a un equipo repartido entre tres países. También participará como jugador en el torneo.' } },
-          { persona: { nombre: 'Alfredo Carda «Euromonkey»', rol: 'Coordinación editorial', img: 'img/caballero.jpg', bio: 'Trabaja en las instituciones de la Unión Europea en Bruselas. Se ocupa de la redacción de las bases y de las cuestiones normativas. También ha impulsado iniciativas como Armies on Parade.' } },
-          { persona: { nombre: 'David «Rocas»', rol: 'Desarrollo web', img: 'img/templario.jpg', bio: 'Diseñó Gestión de Torneos, la plataforma que usamos para registrar las bandas, organizar los cruces y publicar la clasificación. Como jugador veterano, conoce bien el reto de llevar a la victoria a las bandas más difíciles de cada época.' } },
-          { persona: { nombre: 'Ángel «Gakis»', rol: 'Jefe de árbitros', img: 'img/hoplita.jpg', bio: 'Ha organizado ligas de SAGA en el Club 7.º Grado de Madrid y torneos narrativos en Freak Wars y 7G, ¡incluso con trirremes romanos! En esta edición deja los dados a un lado para dedicarse al arbitraje.' } },
-        ],
-      },
     ],
   },
 
