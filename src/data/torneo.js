@@ -20,7 +20,7 @@ export const torneo = {
   //    si abierta es false, muestran la página "Inscripciones aún no disponibles" (#registro).
   inscripcion: {
     formularioUrl: 'https://forms.gle/mXBthENtckEwxxRm6', // enlace del formulario que figura en las bases
-    abierta: false,
+    abierta: true,
     url: 'https://www.gestionatustorneos.es/',
     titulo: 'Las inscripciones aún no están abiertas',
     parrafos: [
