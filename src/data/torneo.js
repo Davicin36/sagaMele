@@ -21,7 +21,7 @@ export const torneo = {
   inscripcion: {
     formularioUrl: 'https://forms.gle/mXBthENtckEwxxRm6', // enlace del formulario que figura en las bases
     abierta: false,
-    url: 'https://forms.gle/mXBthENtckEwxxRm6',
+    url: 'https://www.gestionatustorneos.es',
     titulo: 'Las inscripciones aún no están abiertas',
     parrafos: [
       'Todavía no es posible registrarse desde la web. Estamos preparando el torneo en **Gestión de Torneos** y abriremos las inscripciones en cuanto esté listo.',
