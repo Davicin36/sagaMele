@@ -7,12 +7,12 @@ import { basesDoc } from './data/bases.js'
 import { Bloque, Rico } from './components/Bloque.jsx'
 import BasesDoc from './components/BasesDoc.jsx'
 
-// Enlace de los botones de inscripción: sin bases, al formulario; con bases, a Gestión
-// de Torneos si está abierta, y si no a la página de aviso
+// Enlace de los botones de inscripción: al formulario mientras "abierta" sea false;
+// a Gestión de Torneos cuando sea true
 function enlaceInscripcion() {
   const i = torneo.inscripcion ?? {}
   const fuera = (href) => ({ href, target: '_blank', rel: 'noreferrer' })
-  if (!basesPublicadas && i.formularioUrl) return fuera(i.formularioUrl)
+  if (!i.abierta && i.formularioUrl) return fuera(i.formularioUrl)
   return i.abierta && i.url ? fuera(i.url) : { href: '#registro' }
 }
 
