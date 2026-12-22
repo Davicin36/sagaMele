@@ -133,7 +133,7 @@ export const horario = {
 
 // Mostrar las bases en la web. Con false se ve "Próximamente bases" y se ocultan
 // también el horario, los premios (con el Warlord Invisible) y las preguntas frecuentes.
-export const basesPublicadas = false
+export const basesPublicadas = true
 
 // Las bases (texto completo en castellano e inglés) están en src/data/bases.js.
 
