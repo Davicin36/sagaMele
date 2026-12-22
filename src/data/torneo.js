@@ -3,7 +3,7 @@
 //  - Textos, listas, horarios, premios, organizadores… todo sale de este archivo.
 //  - Las imágenes viven en /public/img, el vídeo en /public/video y los PDF en /public/bases.
 //  - En los textos puedes usar **negrita**.
-//  - Contenido adaptado a las bases definitivas (PDF "Bases GMS 2027").
+//  - Contenido adaptado a las bases v1.0 (12.2026), con 5 rondas y 5 escenarios.
 // ============================================================================
 
 export const torneo = {
@@ -29,7 +29,8 @@ export const torneo = {
     ],
     recordatorio: [
       'Máximo **14 equipos** de 3 jugadores.',
-      'Inscripción: **100 € por equipo** (incluye la comida del sábado).',
+      'Inscripción: **100 € por equipo de tres** (incluye la comida del sábado: bocatas y bebidas).',
+      'Cada equipo elige un **capitán**, que será su representante.',
       'Solicitudes confirmadas **por orden de llegada**; después, lista de espera.',
       'Plazo hasta el **viernes 22 de enero de 2027** o hasta completar el aforo.',
     ],
@@ -38,7 +39,7 @@ export const torneo = {
   datosClave: [
     { etiqueta: 'Fechas', valor: '29 – 30 mayo 2027' },
     { etiqueta: 'Formato', valor: 'Equipos de 3' },
-    { etiqueta: 'Partidas', valor: '6 por jugador' },
+    { etiqueta: 'Partidas', valor: '5 por jugador' },
     { etiqueta: 'Plazas', valor: '14 equipos' },
     { etiqueta: 'Inscripción', valor: '100 € / equipo' },
     { etiqueta: 'Lugar', valor: 'Goblintrader Central, Fuenlabrada' },
@@ -48,8 +49,8 @@ export const torneo = {
 // Botones de las bases en la sección Bases de la portada: ver online y descargar el PDF.
 // Los PDF se generan desde la página de bases con "pnpm pdf" (ver scripts/generar-pdf.mjs).
 export const descargasBases = [
-  { idioma: 'es', texto: 'Bases en castellano', pdf: 'bases/Bases_GMS_2027_ES.pdf' },
-  { idioma: 'en', texto: 'Rules pack in English', pdf: 'bases/Bases_GMS_2027_EN.pdf' },
+  { idioma: 'es', texto: 'Bases en castellano', online: '#bases-es', pdf: 'bases/Bases_GMS_2027_ES.pdf' },
+  { idioma: 'en', texto: 'Rules pack in English', online: '#bases-en', pdf: 'bases/Bases_GMS_2027_EN.pdf' },
 ]
 
 export const intro = {
@@ -102,32 +103,31 @@ export const horario = {
       dia: 'Sábado 29 de mayo',
       horas: '9:00 – 19:00',
       eventos: [
-        { franja: 'Mañana', texto: 'Registro y bienvenida', detalle: '09:00 – 09:30' },
-        { texto: 'Ronda 1 · Blitz (4 puntos)', detalle: '09:45 – 11:15 · 1 h 30 min' },
-        { texto: 'Ronda 2 · 6 puntos', detalle: '11:30 – 14:00 · 2 h 30 min' },
-        { texto: 'Comida · bocadillos por encargo', detalle: '14:00 – 15:00' },
-        { franja: 'Tarde', texto: 'Ronda 3 · Blitz (4 puntos)', detalle: '15:00 – 16:30 · 1 h 30 min' },
-        { texto: 'Ronda 4 · 6 puntos', detalle: '16:30 – 19:00 · 2 h 30 min' },
-        { texto: 'Warlord Invisible y entrega de su premio', detalle: 'Al terminar la ronda 4' },
+        { franja: 'Mañana', texto: 'Llegada, registro, bienvenida y emparejamientos', detalle: '09:00 – 09:30' },
+        { texto: 'Ronda 1 · 6 puntos', detalle: '09:30 – 12:00 · 2 h 30 min' },
+        { texto: 'Cruces y emparejamientos', detalle: '12:00 – 12:15' },
+        { texto: 'Ronda 2 · 6 puntos', detalle: '12:15 – 14:45 · 2 h 30 min' },
+        { texto: 'Comida (bocadillos por encargo) y "Armies on Parade": exposición y votación de pintura', detalle: '14:45 – 15:45' },
+        { franja: 'Tarde', texto: 'Ronda 3 · 6 puntos', detalle: '15:45 – 18:15 · 2 h 30 min' },
+        { texto: 'Warlord Invisible (opcional)', detalle: '18:15 – 19:00' },
         { texto: 'Cena de confraternización (opcional)' },
       ],
     },
     {
       dia: 'Domingo 30 de mayo',
-      horas: '9:00 – 15:00',
+      horas: '9:00 – 15:15',
       eventos: [
-        { texto: 'Llegada de los jugadores', detalle: '09:00' },
-        { texto: 'Ronda 5 · Blitz (4 puntos)', detalle: '09:15 – 10:45 · 1 h 30 min' },
-        { texto: 'Preparación de las bandas', detalle: '10:45 – 11:00' },
-        { texto: '"Armies on Parade": exposición de bandas y votación de pintura', detalle: '11:00 – 11:30' },
-        { texto: 'Ronda 6 · 6 puntos', detalle: '11:30 – 14:00 · 2 h 30 min' },
-        { texto: 'Entrega de premios', detalle: '14:15 – 15:00' },
+        { texto: 'Llegada de los jugadores', detalle: '09:00 – 09:15' },
+        { texto: 'Ronda 4 · 6 puntos', detalle: '09:15 – 11:45 · 2 h 30 min' },
+        { texto: 'Cruces y emparejamientos', detalle: '11:45 – 12:00' },
+        { texto: 'Ronda 5 · 6 puntos', detalle: '12:00 – 14:30 · 2 h 30 min' },
+        { texto: 'Entrega de premios', detalle: '14:30 – 15:15' },
       ],
     },
   ],
   nota: {
-    titulo: '¿Qué es SAGA Blitz?',
-    texto: 'Se aplican las reglas habituales de SAGA con bandas de **4 puntos**. El warlord genera **2 dados SAGA** y los objetivos de los escenarios se adaptan a esta modalidad.',
+    titulo: '¿Cómo son las partidas?',
+    texto: 'Cinco rondas, todas a **6 puntos** y de **2 h 30 min** como máximo, con **cinco escenarios** elegidos por la organización (uno por ronda). Cada jugador elige sus unidades de una lista de 7 puntos (**6 + 1 de mercenarios**).',
   },
 }
 
@@ -138,13 +138,13 @@ export const basesPublicadas = true
 // Las bases (texto completo en castellano e inglés) están en src/data/bases.js.
 
 export const premios = {
-  intro: 'La organización destinará toda la recaudación a premios.',
+  intro: 'Toda la recaudación se destina a premios y a los gastos de organización del torneo.',
   categorias: [
-    { icono: '🥇', titulo: 'Campeones', texto: 'Primer equipo de la clasificación general (oro).' },
+    { icono: '🥇', titulo: 'Campeones', texto: 'Primer equipo de la clasificación general (oro): Campeones de España de SAGA.' },
     { icono: '🥈', titulo: 'Subcampeones', texto: 'Segundo equipo (plata).' },
     { icono: '🥉', titulo: 'Terceros', texto: 'Tercer equipo (bronce).' },
     { icono: '🥄', titulo: 'Cuchara de Palo', texto: 'Para el último equipo clasificado.' },
-    { icono: '🎨', titulo: 'Armies on Parade', texto: 'Tres premios de pintura (oro, plata y bronce) para todas las épocas juntas. El domingo de 11:00 a 11:30, entre las rondas 5 y 6, cada jugador vota a tres bandas distintas: oro (3 puntos), plata (2) y bronce (1). Se valora la banda completa; podéis traer diorama, bandeja o decoración propia. Los empates los resuelve la organización.' },
+    { icono: '🎨', titulo: 'Armies on Parade', texto: 'Tres premios de pintura (oro, plata y bronce) para todas las épocas juntas. El sábado de 14:45 a 15:45, durante la comida, cada jugador vota a tres bandas distintas: oro (3 puntos), plata (2) y bronce (1). Se valora la banda completa.' },
     { icono: '💀', titulo: 'Mata Warlords', texto: 'En cada época, el jugador con más warlords eliminados (no cuentan otros héroes). Desempatan los puntos de masacre.' },
     { icono: '🩸', titulo: 'Sanguinario', texto: 'En cada época, el jugador con más puntos de masacre. Desempatan los warlords eliminados.' },
   ],
@@ -153,8 +153,8 @@ export const premios = {
 export const warlordInvisible = {
   titulo: 'El Warlord Invisible',
   texto: [
-    'Participación voluntaria. Trae un **señor de la guerra de SAGA** de cualquier época, a pie o a caballo, pintado por completo y apto para jugar. No se admiten miniaturas de fantasía ni piezas que no puedan usarse en partida.',
-    'La organización te emparejará con otro participante. **El intercambio es definitivo:** cada uno se quedará con la miniatura del otro. Se celebra el sábado al terminar la cuarta ronda.',
+    'Participación voluntaria. Trae una miniatura de **señor de la guerra de SAGA** de cualquier época, a pie o a caballo, pintada por completo y apta para jugar. No se admiten miniaturas de fantasía ni piezas que no puedan usarse en partida.',
+    'La organización te emparejará con otro participante: regalarás tu miniatura y recibirás otra pintada por otro jugador. **El intercambio es definitivo.** Se celebra el sábado de 18:15 a 19:00, al terminar la tercera ronda.',
   ],
   email: 'holaSAGAspain@gmail.com',
 }
@@ -187,7 +187,7 @@ export const organizadores = {
     },
     {
       nombre: 'David "Rocas"',
-      rol: 'Coorganizador y diseñador web de "Gestión de Torneos"',
+      rol: 'Desarrollo web',
       bio: 'Diseñó Gestión de Torneos, la plataforma que usamos para registrar las bandas, organizar los cruces y publicar la clasificación. Como jugador veterano, conoce bien el reto de llevar a la victoria a las bandas más difíciles de cada época.',
       img: 'img/templario.jpg',
     },
@@ -213,6 +213,11 @@ export const noticiasVisibles = true
 // Novedades: añade una entrada ARRIBA cada vez que haya algo nuevo.
 export const noticias = [
   {
+    fecha: '2026-12-22',
+    titulo: 'Bases actualizadas (v1.0)',
+    texto: 'Nueva versión de las bases: **cinco rondas a 6 puntos** con cinco escenarios (sin partidas Blitz), Armies on Parade el sábado durante la comida y fecha límite de FAQ el 23 de mayo. Consúltalas en la sección **Bases**.',
+  },
+  {
     fecha: '2026-12-17',
     titulo: '¡Bases definitivas publicadas!',
     texto: 'Ya están disponibles las bases definitivas de la Grand Mêlée 2027: formato, composición de bandas, horarios, puntuación y premios. Puedes consultarlas en la sección **Bases** y descargarlas en PDF.',
@@ -226,9 +231,10 @@ export const noticias = [
 
 export const faq = [
   { p: '¿Puedo apuntarme sin equipo completo?', r: 'Sí: escribe a la organización y tratará de ponerte en contacto con otros jugadores.' },
-  { p: '¿Qué incluye la inscripción?', r: '100 € por equipo, incluida la comida del sábado. Toda la recaudación se destina a premios.' },
-  { p: '¿Contra quién juego?', r: 'Solo contra rivales de tu misma época (Antigüedad, Edad Oscura o Edad Media). Cada equipo debe tener un jugador de cada época y sus resultados suman para el equipo.' },
+  { p: '¿Qué incluye la inscripción?', r: '100 € por equipo de tres, incluida la comida del sábado (bocatas y bebidas). La recaudación se destina a premios y a los gastos del torneo.' },
+  { p: '¿Contra quién juego?', r: 'Solo contra rivales de tu misma época (Antigüedad, Edad Oscura o Edad Media). Cada equipo debe tener un jugador de cada época y sus puntos de victoria suman para el equipo.' },
+  { p: '¿Cuántas partidas juego y a cuántos puntos?', r: 'Cinco partidas, todas a 6 puntos y de 2 h 30 min como máximo: tres el sábado y dos el domingo.' },
   { p: '¿Es obligatorio el punto de mercenarios?', r: 'Sí en la lista: 6 puntos de banda + 1 de mercenarios de tu época. Pero usarlo en cada partida es opcional; si lo usas, sustituye a 1 punto de la banda.' },
   { p: '¿Tienen que estar pintadas las miniaturas?', r: 'Sí: al menos tres colores y peanas terminadas, representando en lo posible la facción y el equipo que llevan.' },
-  { p: '¿Cuándo tengo que confirmar mi banda?', r: 'La semana anterior al torneo la organización pedirá a los capitanes que confirmen la época, la banda y la subfacción de cada jugador.' },
+  { p: '¿Cuándo tengo que confirmar mi banda?', r: 'Entre el 17 y el 23 de mayo la organización pedirá a los capitanes que confirmen la época, la banda y la subfacción de cada jugador.' },
 ]

@@ -40,6 +40,7 @@ export default function BasesDoc({ idioma = 'es' }) {
             <p>{d.portada.lugar}</p>
           </div>
           <p className="doc__contacto">{d.portada.contacto}</p>
+          {d.portada.version && <p className="doc__version">{d.portada.version}</p>}
         </div>
       </header>
 
